@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign in · MMC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <aside class="panel" aria-hidden="true">
+        <div class="panel__mark">MMC</div>
+        <blockquote class="panel__quote">
+          <p>A quiet place to start the day.</p>
+          <footer>— frontend only, no server</footer>
+        </blockquote>
+        <div class="orb orb--one"></div>
+        <div class="orb orb--two"></div>
+      </aside>
+
+      <main class="main">
+        <section class="card" id="login-view" aria-labelledby="login-title">
+          <p class="eyebrow">Welcome back</p>
+          <h1 id="login-title">Sign in to MMC</h1>
+          <p class="lede">
+            Use the demo credentials below. Nothing is sent anywhere — this page
+            only checks values in your browser.
+          </p>
+
+          <div class="demo" role="note">
+            <span>Demo login</span>
+            <code>mmc@example.com</code>
+            <code>demo1234</code>
+          </div>
+
+          <form id="login-form" novalidate>
+            <div class="field">
+              <label for="email">Email</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autocomplete="username"
+                placeholder="you@example.com"
+                required
+              />
+              <p class="error" id="email-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="password">Password</label>
+              <div class="password-wrap">
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="Enter your password"
+                  minlength="8"
+                  required
+                />
+                <button
+                  type="button"
+                  class="ghost"
+                  id="toggle-password"
+                  aria-pressed="false"
+                  aria-label="Show password"
+                >
+                  Show
+                </button>
+              </div>
+              <p class="error" id="password-error" hidden></p>
+            </div>
+
+            <div class="row">
+              <label class="check">
+                <input type="checkbox" id="remember" name="remember" />
+                <span>Remember me</span>
+              </label>
+              <button type="button" class="link" id="forgot">
+                Forgot password?
+              </button>
+            </div>
+
+            <p class="banner" id="form-error" hidden></p>
+            <p class="banner banner--ok" id="form-info" hidden></p>
+
+            <button type="submit" class="primary" id="submit">Sign in</button>
+          </form>
+        </section>
+
+        <section class="card card--session" id="session-view" hidden>
+          <p class="eyebrow">Signed in</p>
+          <h1 id="hello">Hello</h1>
+          <p class="lede">
+            You’re viewing a local session stored in this browser. There is no
+            account database behind this page.
+          </p>
+          <dl class="meta">
+            <div>
+              <dt>Email</dt>
+              <dd id="session-email"></dd>
+            </div>
+            <div>
+              <dt>Remembered</dt>
+              <dd id="session-remember"></dd>
+            </div>
+          </dl>
+          <button type="button" class="primary" id="logout">Sign out</button>
+        </section>
+      </main>
+    </div>
+    <script src="js/app.js"></script>
+  </body>
+</html>
